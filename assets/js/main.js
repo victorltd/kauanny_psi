@@ -591,19 +591,7 @@ $$
             });
         });
         
-        // Anima hero content
-        const heroContent = Utils.$('.hero__content');
-        if (heroContent) {
-            heroContent.classList.add('animate-on-scroll');
-            this.observer.observe(heroContent);
-        }
-        
-        const heroImage = Utils.$('.hero__image');
-        if (heroImage) {
-            heroImage.classList.add('animate-on-scroll');
-            heroImage.style.transitionDelay = '200ms';
-            this.observer.observe(heroImage);
-        }
+        // Hero permanece visível imediatamente para otimizar LCP (Core Web Vitals / Google Ads)
     },
     
     showAll() {
@@ -628,75 +616,36 @@ const DynamicYear = {
 };
 
 /* ============================================
-   10. ANALYTICS TRACKING
+   10. TRACKING DE CLIQUES NO WHATSAPP (ANALYTICS)
    ============================================ */
 const Analytics = {
     init() {
         this.trackWhatsAppClicks();
-        this.trackCTAClicks();
-        this.trackSocialClicks();
     },
-    
-    /**
-     * Envia evento para o Google Analytics (se disponível)
-     */
-    track(eventName, eventParams = {}) {
-        // Google Analytics 4
-        if (typeof gtag === 'function') {
-            gtag('event', eventName, eventParams);
-        }
-        
-        // Google Analytics Universal (legacy)
-        if (typeof ga === 'function') {
-            ga('send', 'event', eventParams.event_category || 'Engagement', eventName, eventParams.event_label);
-        }
-        
-        // Console log para debug (remover em produção)
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-            console.log('📊 Analytics Event:', eventName, eventParams);
-        }
-    },
-    
+
     trackWhatsAppClicks() {
-        Utils.
-$$
-(CONFIG.selectors.whatsappLinks).forEach(link => {
-            Utils.on(link, 'click', () => {
-                this.track('whatsapp_click', {
-                    event_category: 'Contact',
-                    event_label: link.closest('section')?.id || 'unknown',
-                    value: 1
-                });
-            });
-        });
-    },
-    
-    trackCTAClicks() {
-        Utils.
-$$
-(CONFIG.selectors.ctaButtons).forEach(button => {
-            Utils.on(button, 'click', () => {
-                const section = button.closest('section');
-                const buttonText = button.textContent.trim();
-                
-                this.track('cta_click', {
-                    event_category: 'CTA',
-                    event_label: `${section?.id || 'header'} - ${buttonText}`,
-                    value: 1
-                });
-            });
-        });
-    },
-    
-    trackSocialClicks() {
-        const instagramLinks = Utils.$$('a[href*="instagram.com"]');
-        instagramLinks.forEach(link => {
-            Utils.on(link, 'click', () => {
-                this.track('social_click', {
-                    event_category: 'Social',
-                    event_label: 'Instagram',
-                    value: 1
-                });
+        const whatsappLinks = document.querySelectorAll('a[href^="https://wa.me"]');
+
+        whatsappLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (typeof gtag === 'function') {
+                    // Conversão do Google Ads (substituir pelo ID e rótulo desta conta)
+                    gtag('event', 'conversion', { 'send_to': 'AW-SEU_ID/SEU_ROTULO' });
+
+                    // Evento no Google Analytics
+                    gtag('event', 'click', {
+                        'event_category': 'WhatsApp',
+                        'event_label': 'Contato via WhatsApp',
+                        'value': 1
+                    });
+                }
+
+                // Se tiver Facebook Pixel
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Contact');
+                }
+
+                console.log('WhatsApp click tracked');
             });
         });
     }
@@ -726,7 +675,7 @@ const App = {
         DynamicYear.init();
         Analytics.init();
         
-        // Log de inicialização (remover em produção)
+        // Log de inicialização (apenas local)
         if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
             console.log('✅ Site Kauany Araujo - Todos os módulos inicializados');
         }

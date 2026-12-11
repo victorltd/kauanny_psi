@@ -1,0 +1,26 @@
+{
+  "name": "Psicóloga Kauany Araujo",
+  "short_name": "Kauany Araujo",
+  "description": "Psicoterapia com base científica (ACT) em Petrolina-PE e Online - CRP 02/30803",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F4",
+  "theme_color": "#1E3A5F",
+  "icons": [
+    {
+      "src": "assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    }
+  ]
+}
