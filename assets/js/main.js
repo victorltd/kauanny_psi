@@ -629,8 +629,8 @@ const Analytics = {
         whatsappLinks.forEach(link => {
             link.addEventListener('click', () => {
                 if (typeof gtag === 'function') {
-                    // Conversão do Google Ads (substituir pelo ID e rótulo desta conta)
-                    gtag('event', 'conversion', { 'send_to': 'AW-SEU_ID/SEU_ROTULO' });
+                    // Conversão do Google Ads (substituir SEU_ROTULO pelo rótulo da ação de conversão do WhatsApp)
+                    gtag('event', 'conversion', { 'send_to': 'AW-18137932402/SEU_ROTULO' });
 
                     // Evento no Google Analytics
                     gtag('event', 'click', {
